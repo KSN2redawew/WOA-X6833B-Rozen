@@ -1,0 +1,57 @@
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = HIDClass
+ClassGuid   = {745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+Provider    = %ManufacturerName%
+CatalogFile = Nvt36672e.cat
+DriverVer   = 09/01/2025,1.0.0.20
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+Nvt36672e.sys = 1,,
+
+[Manufacturer]
+%ManufacturerName% = Standard,NTARM64
+
+[Standard.NTARM64]
+%Nvt36672e.DeviceDesc% = Nvt36672e_Device, ACPI\NVT3672
+
+[Nvt36672e_Device.NT]
+CopyFiles = Drivers_Dir
+
+[Nvt36672e_Device.NT.HW]
+AddReg = Nvt36672e_HW_AddReg
+
+[Nvt36672e_HW_AddReg]
+HKR,,"LowerFilters",0x00010008,"vhf"
+
+[Drivers_Dir]
+Nvt36672e.sys
+
+[Nvt36672e_Device.NT.Services]
+AddService = Nvt36672e, 0x00000002, Nvt36672e_Service_Inst
+
+[Nvt36672e_Service_Inst]
+DisplayName    = %Nvt36672e.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\Nvt36672e.sys
+
+[Nvt36672e_Device.NT.Wdf]
+KmdfService = Nvt36672e, Nvt36672e_wdfsect
+
+[Nvt36672e_wdfsect]
+KmdfLibraryVersion = 1.33
+
+[Strings]
+ManufacturerName     = "KSN-WOA"
+DiskName             = "Novatek NT36672E Installation Disk"
+Nvt36672e.DeviceDesc = "Novatek NT36672E SPI Touch Screen (VHF)"
+Nvt36672e.SVCDESC    = "Novatek NT36672E Touch Driver"

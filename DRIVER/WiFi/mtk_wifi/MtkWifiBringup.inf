@@ -1,0 +1,50 @@
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider    = %ManufacturerName%
+CatalogFile = MtkWifiBringup.cat
+DriverVer   = 12/10/2026,0.1.4.0
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+MtkWifiBringup.sys = 1,,
+
+[Manufacturer]
+%ManufacturerName% = Standard,NTARM64
+
+[Standard.NTARM64]
+%MtkWifi.DeviceDesc% = MtkWifi_Device, ACPI\MTK01800
+
+[MtkWifi_Device.NT]
+CopyFiles = Drivers_Dir
+
+[Drivers_Dir]
+MtkWifiBringup.sys
+
+[MtkWifi_Device.NT.Services]
+AddService = MtkWifiBringup, 0x00000002, MtkWifi_Service_Inst
+
+[MtkWifi_Service_Inst]
+DisplayName    = %MtkWifi.SVCDESC%
+ServiceType    = 1
+StartType      = 3
+ErrorControl   = 1
+ServiceBinary  = %13%\MtkWifiBringup.sys
+
+[MtkWifi_Device.NT.Wdf]
+KmdfService = MtkWifiBringup, MtkWifi_wdfsect
+
+[MtkWifi_wdfsect]
+KmdfLibraryVersion = 1.33
+
+[Strings]
+ManufacturerName   = "KSN-WOA"
+DiskName           = "MT6789 ConnSys Wi-Fi Bringup Disk"
+MtkWifi.DeviceDesc = "MediaTek MT6789 ConnSys Wi-Fi (Phase-1 Bringup)"
+MtkWifi.SVCDESC    = "MT6789 ConnSys Wi-Fi Bringup Driver"

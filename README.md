@@ -8,3 +8,6 @@ This is a very early build.
 
 ### Project status
 Check [STATUS.md](status.md) for current development progress, known issues and upcoming milestones.
+
+### Community & Updates
+Follow the project's [Telegram channel](https://t.me/WOAX6833BRozen) for news, updates, and discussions.
